@@ -1,5 +1,4 @@
-﻿
-#include "InteractionInventory/Public/TestCharacter.h"
+﻿#include "InteractionInventory/Public/TestCharacter.h"
 #include "Animation/AnimInstance.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -7,11 +6,12 @@
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Interaction/InteractionComponent.h"
 
 ATestCharacter::ATestCharacter()
 {
 	GetCapsuleComponent()->InitCapsuleSize(55.f, 96.0f);
-	
+
 	FPMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("First Person Mesh"));
 
 	FPMesh->SetupAttachment(GetMesh());
@@ -28,6 +28,8 @@ ATestCharacter::ATestCharacter()
 	FPCamera->FirstPersonFieldOfView = 70.0f;
 	FPCamera->FirstPersonScale = 0.6f;
 
+	InteractionComponent = CreateDefaultSubobject<UInteractionComponent>(TEXT("Interaction Component"));
+
 	GetMesh()->SetOwnerNoSee(true);
 	GetMesh()->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::WorldSpaceRepresentation;
 
@@ -37,10 +39,19 @@ ATestCharacter::ATestCharacter()
 	GetCharacterMovement()->AirControl = 0.5f;
 }
 
+void ATestCharacter::OnInteract_Implementation()
+{
+	GEngine->AddOnScreenDebugMessage(2, 1.0f, FColor::Green, "Hello");
+}
+
+void ATestCharacter::GetInteractionText_Implementation()
+{
+	GEngine->AddOnScreenDebugMessage(1, 1.0f, FColor::Green, "Press LMB to Interact");
+}
+
 void ATestCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
 }
 
 void ATestCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -49,14 +60,20 @@ void ATestCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 	{
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ATestCharacter::DoJumpStart);
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ATestCharacter::DoJumpEnd);
-		
+
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ATestCharacter::MoveInput);
-		
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &ATestCharacter::LookInput);
+		if (InteractionComponent)
+		{
+			InteractionComponent->SetupInputBinding(EnhancedInputComponent);
+		}
 	}
 	else
 	{
-		UE_LOG(LogTemp, Error, TEXT("'%s' Failed to find an Enhanced Input Component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
+		UE_LOG(LogTemp, Error,
+		       TEXT(
+			       "'%s' Failed to find an Enhanced Input Component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."
+		       ), *GetNameSafe(this));
 	}
 }
 

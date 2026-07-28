@@ -2,27 +2,21 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Interaction/InteractionInterface.h"
 #include "TestCharacter.generated.h"
 
 class UInputComponent;
 class USkeletalMeshComponent;
 class UCameraComponent;
 class UInputAction;
+class UInteractionComponent;
 struct FInputActionValue;
 
 
 UCLASS()
-class INTERACTIONINVENTORY_API ATestCharacter : public ACharacter
+class INTERACTIONINVENTORY_API ATestCharacter : public ACharacter, public IInteractionInterface
 {
 	GENERATED_BODY()
-
-	/* Pawn mesh*/
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<USkeletalMeshComponent> FPMesh;
-
-	/* First person camera */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<UCameraComponent> FPCamera;
 
 public:
 	ATestCharacter();
@@ -31,11 +25,14 @@ public:
 
 	TObjectPtr<UCameraComponent> GetFPCamera() const { return FPCamera; }
 
-protected:
+	//Interaction Interface
+	virtual void OnInteract_Implementation() override;
+	virtual void GetInteractionText_Implementation() override;
+	
 	virtual void BeginPlay() override;
-
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+protected:
 	/* Input Actions */
 	UPROPERTY(EditAnywhere, Category ="Input")
 	TObjectPtr<UInputAction> JumpAction;
@@ -61,4 +58,16 @@ protected:
 
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
+
+private:
+	/* Pawn mesh*/
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<USkeletalMeshComponent> FPMesh;
+
+	/* First person camera */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UCameraComponent> FPCamera;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UInteractionComponent> InteractionComponent;
 };
