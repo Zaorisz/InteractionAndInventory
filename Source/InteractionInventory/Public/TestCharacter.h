@@ -10,6 +10,7 @@ class USkeletalMeshComponent;
 class UCameraComponent;
 class UInputAction;
 class UInteractionComponent;
+class UInventoryComponent;
 struct FInputActionValue;
 
 
@@ -26,7 +27,7 @@ public:
 	TObjectPtr<UCameraComponent> GetFPCamera() const { return FPCamera; }
 
 	//Interaction Interface
-	virtual void OnInteract_Implementation() override;
+	virtual void OnInteract_Implementation(AActor* Interactor) override;
 	virtual void GetInteractionText_Implementation() override;
 	
 	virtual void BeginPlay() override;
@@ -70,4 +71,7 @@ private:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UInteractionComponent> InteractionComponent;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UInventoryComponent> InventoryComponent;
 };

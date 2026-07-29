@@ -15,7 +15,7 @@ class INTERACTIONINVENTORY_API ALightSwitch : public AActor, public IInteraction
 public:
 	ALightSwitch();
 	//Interaction Interface
-	virtual void OnInteract_Implementation() override;
+	virtual void OnInteract_Implementation(AActor* Interactor) override;
 	virtual void GetInteractionText_Implementation() override;
 	
 	UPROPERTY(EditInstanceOnly, BlueprintReadWrite)

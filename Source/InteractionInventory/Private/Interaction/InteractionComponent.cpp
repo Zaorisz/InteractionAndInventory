@@ -34,7 +34,7 @@ void UInteractionComponent::TryInteract(const FInputActionValue& Value)
 {
 	if (InteractingActor)
 	{
-		IInteractionInterface::Execute_OnInteract(HitResult.GetActor());
+		IInteractionInterface::Execute_OnInteract(HitResult.GetActor(), GetOwner());
 	}
 }
 

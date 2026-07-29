@@ -1,7 +1,7 @@
 ﻿
 
 #include "Interaction/InteractionInterface.h"
-void IInteractionInterface::OnInteract_Implementation()
+void IInteractionInterface::OnInteract_Implementation(AActor* Interactor)
 {
 
 }

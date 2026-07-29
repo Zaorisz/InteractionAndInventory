@@ -10,7 +10,7 @@ ALightSwitch::ALightSwitch()
 	Mesh->SetupAttachment(GetRootComponent());
 }
 
-void ALightSwitch::OnInteract_Implementation()
+void ALightSwitch::OnInteract_Implementation(AActor* Interactor)
 {
 	if ( Light->GetLightComponent()->Intensity != 5000.0f)
 	{

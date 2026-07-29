@@ -7,6 +7,7 @@
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interaction/InteractionComponent.h"
+#include "Inventory/InventoryComponent.h"
 
 ATestCharacter::ATestCharacter()
 {
@@ -29,6 +30,7 @@ ATestCharacter::ATestCharacter()
 	FPCamera->FirstPersonScale = 0.6f;
 
 	InteractionComponent = CreateDefaultSubobject<UInteractionComponent>(TEXT("Interaction Component"));
+	InventoryComponent = CreateDefaultSubobject<UInventoryComponent>(TEXT("Inventory Component"));
 
 	GetMesh()->SetOwnerNoSee(true);
 	GetMesh()->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::WorldSpaceRepresentation;
@@ -39,7 +41,7 @@ ATestCharacter::ATestCharacter()
 	GetCharacterMovement()->AirControl = 0.5f;
 }
 
-void ATestCharacter::OnInteract_Implementation()
+void ATestCharacter::OnInteract_Implementation(AActor* Interactor)
 {
 	GEngine->AddOnScreenDebugMessage(2, 1.0f, FColor::Green, "Hello");
 }
@@ -66,6 +68,10 @@ void ATestCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 		if (InteractionComponent)
 		{
 			InteractionComponent->SetupInputBinding(EnhancedInputComponent);
+		}
+		if (InventoryComponent)
+		{
+			InventoryComponent->SetupInputBinding(EnhancedInputComponent);
 		}
 	}
 	else

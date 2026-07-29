@@ -29,14 +29,14 @@ public:
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
+	
+	virtual void BeginPlay() override;
 
 protected:
 	UPROPERTY(EditAnywhere, Category ="Input")
 	TObjectPtr<UInputAction> InteractAction;
 
 	void TryInteract(const FInputActionValue& Value);
-
-	virtual void BeginPlay() override;
 
 private:
 	UPROPERTY()
