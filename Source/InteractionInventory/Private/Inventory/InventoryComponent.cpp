@@ -10,7 +10,7 @@ UInventoryComponent::UInventoryComponent()
 
 int32 UInventoryComponent::TryAddToInventory(UInventoryItemData* Item, int32 Quantity)
 {
-	if (!Item || Quantity <= 0)
+	if (!IsValid(Item) || Quantity <= 0)
 	{
 		return Quantity;
 	}

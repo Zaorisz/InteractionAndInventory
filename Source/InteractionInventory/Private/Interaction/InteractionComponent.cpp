@@ -21,7 +21,7 @@ void UInteractionComponent::BeginPlay()
 
 void UInteractionComponent::SetupInputBinding(UEnhancedInputComponent* EnhancedInputComponent)
 {
-	if (!EnhancedInputComponent || !InteractAction)
+	if (!EnhancedInputComponent || !IsValid(InteractAction))
 	{
 		return;
 	}
@@ -32,7 +32,7 @@ void UInteractionComponent::SetupInputBinding(UEnhancedInputComponent* EnhancedI
 
 void UInteractionComponent::TryInteract(const FInputActionValue& Value)
 {
-	if (InteractingActor)
+	if (IsValid(InteractingActor) && InteractingActor->Implements<UInteractionInterface>())
 	{
 		IInteractionInterface::Execute_OnInteract(HitResult.GetActor(), GetOwner());
 	}

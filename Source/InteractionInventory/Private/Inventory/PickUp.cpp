@@ -13,7 +13,8 @@ APickUp::APickUp()
 
 void APickUp::OnInteract_Implementation(AActor* Interactor)
 {
-	if (UInventoryComponent* Inventory = Interactor->FindComponentByClass<UInventoryComponent>())
+	UInventoryComponent* Inventory = Interactor->FindComponentByClass<UInventoryComponent>();
+	if (IsValid(Inventory))
 	{
 		Quantity = Inventory->TryAddToInventory(ItemDescription, Quantity);
 		if (Quantity == 0)
